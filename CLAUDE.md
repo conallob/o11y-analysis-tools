@@ -60,7 +60,7 @@ internal/                    # Private libraries (not importable externally)
 - Unit tests co-located with source: `*_test.go` files
 - Test packages mirror source structure
 - Use table-driven tests for multiple test cases
-- Coverage tracked via Codecov on ubuntu-latest + Go 1.21
+- Coverage tracked via Codecov on ubuntu-latest + Go 1.27
 
 ## CI/CD Auto-Detection and Local Execution
 
@@ -250,7 +250,7 @@ go test -race ./...
 
 ### Linting
 
-The project uses golangci-lint v2.8 with custom configuration in `.golangci.yml`.
+The project uses golangci-lint v2.15 with custom configuration in `.golangci.yml`.
 
 **Always run linter before committing:**
 ```bash
@@ -265,7 +265,7 @@ golangci-lint run ./cmd/...
 ```
 
 **Configuration notes:**
-- Version must be v2.8+ (specified in `.golangci.yml` version field)
+- Version must be v2.15+ (specified in `.golangci.yml` version field)
 - Config uses v2 format (not compatible with golangci-lint < v2.8)
 - Formatters (gofmt, goimports) are separate from linters in v2
 
@@ -372,7 +372,7 @@ The tools build for:
 
 GitHub Actions tests on:
 - **OS**: ubuntu-latest, macos-latest, windows-latest
-- **Go versions**: 1.21, 1.22
+- **Go versions**: 1.26, 1.27
 
 **Windows-specific considerations:**
 - Coverage file path must use `./` prefix: `./coverage.txt`
@@ -494,7 +494,7 @@ go mod download
 
 ### "golangci-lint config invalid" errors
 - Check `.golangci.yml` version field is `"2"` (string, not number)
-- Ensure golangci-lint version is v2.8+
+- Ensure golangci-lint version is v2.15+
 - Separate linters and formatters in v2 config
 
 ### "GoReleaser check failed" errors
@@ -558,7 +558,7 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 
 1. **Check Go version mismatch:**
    ```bash
-   go version  # Should match CI matrix (1.21 or 1.22)
+   go version  # Should match CI matrix (1.26 or 1.27)
    ```
 
 2. **Check OS-specific issues:**
@@ -573,16 +573,16 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 
 ### golangci-lint version mismatch
 
-CI uses v2.8. Install locally:
+CI uses v2.15. Install locally:
 ```bash
 # macOS
 brew install golangci-lint
 
 # Linux/WSL
-curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.8.0
+curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
 
 # Verify version
-golangci-lint --version  # Should be v2.8.x
+golangci-lint --version  # Should be v2.15.x
 ```
 
 ## Resources

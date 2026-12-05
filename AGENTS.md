@@ -25,7 +25,7 @@ go build -o bin/ ./cmd/alert-hysteresis
 go build -o bin/ ./cmd/autogen-promql-tests
 go build -o bin/ ./cmd/e2e-alertmanager-test
 go build -o bin/ ./cmd/stale-alerts-analyzer
-golangci-lint run   # v2.8+; config in .golangci.yml
+golangci-lint run   # v2.15+; config in .golangci.yml
 ```
 
 Or via `make build`, `make test`, `make lint`. Run the full suite before
