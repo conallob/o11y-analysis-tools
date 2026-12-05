@@ -20,7 +20,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-        go: ['1.24', '1.25']
+        go: ['1.27']
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -50,7 +50,7 @@ jobs:
           go build -o bin/ ./cmd/stale-alerts-analyzer
 
       - name: Upload coverage to Codecov
-        if: matrix.os == 'ubuntu-latest' && matrix.go == '1.25'
+        if: matrix.os == 'ubuntu-latest' && matrix.go == '1.27'
         uses: codecov/codecov-action@v7
         with:
           file: ./coverage.txt
@@ -68,7 +68,7 @@ jobs:
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.8
+          version: v2.15
 
   goreleaser-check:
     runs-on: ubuntu-latest

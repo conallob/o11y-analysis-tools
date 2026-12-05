@@ -371,16 +371,16 @@ func formatAsEmail(alert AlertmanagerAlert, config *AlertmanagerConfig, renderHT
 
 	// Build plain text email body
 	var body strings.Builder
-	body.WriteString(fmt.Sprintf("Alert: %s\n", alertname))
-	body.WriteString(fmt.Sprintf("Severity: %s\n", severity))
-	body.WriteString(fmt.Sprintf("Started: %s\n", alert.StartsAt.Format(time.RFC3339)))
+	fmt.Fprintf(&body, "Alert: %s\n", alertname)
+	fmt.Fprintf(&body, "Severity: %s\n", severity)
+	fmt.Fprintf(&body, "Started: %s\n", alert.StartsAt.Format(time.RFC3339))
 	body.WriteString("\n")
 
 	// Labels
 	body.WriteString("Labels:\n")
 	for k, v := range alert.Labels {
 		if k != "alertname" {
-			body.WriteString(fmt.Sprintf("  %s = %s\n", k, v))
+			fmt.Fprintf(&body, "  %s = %s\n", k, v)
 		}
 	}
 	body.WriteString("\n")
@@ -389,7 +389,7 @@ func formatAsEmail(alert AlertmanagerAlert, config *AlertmanagerConfig, renderHT
 	if len(alert.Annotations) > 0 {
 		body.WriteString("Annotations:\n")
 		for k, v := range alert.Annotations {
-			body.WriteString(fmt.Sprintf("  %s: %s\n", k, v))
+			fmt.Fprintf(&body, "  %s: %s\n", k, v)
 		}
 		body.WriteString("\n")
 	}
@@ -444,9 +444,9 @@ func formatEmailHTML(alert AlertmanagerAlert, severity, alertname string) string
 
 	html.WriteString("<div class=\"container\">\n")
 	html.WriteString("  <div class=\"header\">\n")
-	html.WriteString(fmt.Sprintf("    <span class=\"severity-badge\" style=\"background: rgba(255,255,255,0.3);\">%s</span>\n", strings.ToUpper(severity)))
-	html.WriteString(fmt.Sprintf("    <h1>%s</h1>\n", alertname))
-	html.WriteString(fmt.Sprintf("    <p class=\"timestamp\">%s</p>\n", alert.StartsAt.Format("Monday, January 2, 2006 at 3:04 PM MST")))
+	fmt.Fprintf(&html, "    <span class=\"severity-badge\" style=\"background: rgba(255,255,255,0.3);\">%s</span>\n", strings.ToUpper(severity))
+	fmt.Fprintf(&html, "    <h1>%s</h1>\n", alertname)
+	fmt.Fprintf(&html, "    <p class=\"timestamp\">%s</p>\n", alert.StartsAt.Format("Monday, January 2, 2006 at 3:04 PM MST"))
 	html.WriteString("  </div>\n")
 
 	html.WriteString("  <div class=\"content\">\n")
@@ -457,8 +457,8 @@ func formatEmailHTML(alert AlertmanagerAlert, severity, alertname string) string
 		html.WriteString("      <h2>Details</h2>\n")
 		for k, v := range alert.Annotations {
 			html.WriteString("      <div class=\"annotation-item\">\n")
-			html.WriteString(fmt.Sprintf("        <span class=\"annotation-key\">%s:</span>\n", k))
-			html.WriteString(fmt.Sprintf("        <span class=\"annotation-value\">%s</span>\n", v))
+			fmt.Fprintf(&html, "        <span class=\"annotation-key\">%s:</span>\n", k)
+			fmt.Fprintf(&html, "        <span class=\"annotation-value\">%s</span>\n", v)
 			html.WriteString("      </div>\n")
 		}
 		html.WriteString("    </div>\n")
@@ -470,8 +470,8 @@ func formatEmailHTML(alert AlertmanagerAlert, severity, alertname string) string
 	for k, v := range alert.Labels {
 		if k != "alertname" && k != "severity" {
 			html.WriteString("      <div class=\"label-item\">\n")
-			html.WriteString(fmt.Sprintf("        <span class=\"label-key\">%s:</span>\n", k))
-			html.WriteString(fmt.Sprintf("        <span class=\"label-value\">%s</span>\n", v))
+			fmt.Fprintf(&html, "        <span class=\"label-key\">%s:</span>\n", k)
+			fmt.Fprintf(&html, "        <span class=\"label-value\">%s</span>\n", v)
 			html.WriteString("      </div>\n")
 		}
 	}
@@ -506,10 +506,10 @@ func formatAsSlack(alert AlertmanagerAlert) string {
 	slack.WriteString("{\n")
 	slack.WriteString("  \"attachments\": [\n")
 	slack.WriteString("    {\n")
-	slack.WriteString(fmt.Sprintf("      \"color\": \"%s\",\n", color))
-	slack.WriteString(fmt.Sprintf("      \"title\": \"[%s] %s\",\n", strings.ToUpper(severity), alertname))
-	slack.WriteString(fmt.Sprintf("      \"title_link\": \"%s\",\n", alert.GeneratorURL))
-	slack.WriteString(fmt.Sprintf("      \"ts\": %d,\n", alert.StartsAt.Unix()))
+	fmt.Fprintf(&slack, "      \"color\": \"%s\",\n", color)
+	fmt.Fprintf(&slack, "      \"title\": \"[%s] %s\",\n", strings.ToUpper(severity), alertname)
+	fmt.Fprintf(&slack, "      \"title_link\": \"%s\",\n", alert.GeneratorURL)
+	fmt.Fprintf(&slack, "      \"ts\": %d,\n", alert.StartsAt.Unix())
 	slack.WriteString("      \"fields\": [\n")
 
 	// Add annotations as fields
@@ -519,8 +519,8 @@ func formatAsSlack(alert AlertmanagerAlert) string {
 			slack.WriteString(",\n")
 		}
 		slack.WriteString("        {\n")
-		slack.WriteString(fmt.Sprintf("          \"title\": \"%s\",\n", k))
-		slack.WriteString(fmt.Sprintf("          \"value\": \"%s\",\n", v))
+		fmt.Fprintf(&slack, "          \"title\": \"%s\",\n", k)
+		fmt.Fprintf(&slack, "          \"value\": \"%s\",\n", v)
 		slack.WriteString("          \"short\": false\n")
 		slack.WriteString("        }")
 		first = false
@@ -533,8 +533,8 @@ func formatAsSlack(alert AlertmanagerAlert) string {
 				slack.WriteString(",\n")
 			}
 			slack.WriteString("        {\n")
-			slack.WriteString(fmt.Sprintf("          \"title\": \"%s\",\n", k))
-			slack.WriteString(fmt.Sprintf("          \"value\": \"%s\",\n", v))
+			fmt.Fprintf(&slack, "          \"title\": \"%s\",\n", k)
+			fmt.Fprintf(&slack, "          \"value\": \"%s\",\n", v)
 			slack.WriteString("          \"short\": true\n")
 			slack.WriteString("        }")
 			first = false

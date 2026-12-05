@@ -6,9 +6,9 @@ Thank you for your interest in contributing to o11y-analysis-tools! This documen
 
 ### Prerequisites
 
-- Go 1.21 or later
+- Go 1.27 or later
 - Make (for build automation)
-- golangci-lint v2.8+ (for linting)
+- golangci-lint v2.15+ (for linting)
 - Docker or Podman (optional, for container builds)
 
 ### Setting Up Your Development Environment
