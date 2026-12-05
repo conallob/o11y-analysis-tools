@@ -113,21 +113,20 @@ The release workflow requires the following GitHub repository secrets:
   - Used for creating releases and pushing to ghcr.io
   - No manual configuration needed
 
-- **`HOMEBREW_TAP_GITHUB_TOKEN`** - Personal Access Token with write access
-  - Required to push formula updates to `conallob/homebrew-tap`
-  - Must have `repo` scope for the homebrew-tap repository
-  - Create at: https://github.com/settings/tokens
+- **`PUBLISHER_APP_ID`** (repository *variable*) and **`PUBLISHER_APP_PRIVATE_KEY`** (secret)
+  - Credentials for the `conallob-app-publisher` GitHub App
+  - The workflow mints a short-lived token from them to push formula updates to `conallob/homebrew-tap`
+  - The app must be installed on `conallob/homebrew-tap` with `Contents: read & write`
 
 - **`GPG_KEY_FILE`** - (Optional) GPG key for signing packages
   - Used to sign Debian and RPM packages
   - Not required but recommended for production releases
 
-### Setting up HOMEBREW_TAP_GITHUB_TOKEN
+### Setting up the publisher app credentials
 
-1. Go to GitHub Settings → Developer settings → Personal access tokens
-2. Create a new token with `repo` scope
-3. Add as repository secret in o11y-analysis-tools repository
-4. Name it exactly: `HOMEBREW_TAP_GITHUB_TOKEN`
+1. Install the `conallob-app-publisher` GitHub App on `conallob/homebrew-tap` (Contents: read & write)
+2. In o11y-analysis-tools, add the app's ID as the repository variable `PUBLISHER_APP_ID`
+3. Generate a private key for the app and add it as the repository secret `PUBLISHER_APP_PRIVATE_KEY`
 
 ## Versioning
 
@@ -173,8 +172,8 @@ Pre-releases will be marked as "Pre-release" on GitHub and won't update the Home
 
 ### Homebrew formula not updated
 
-1. Verify `HOMEBREW_TAP_GITHUB_TOKEN` secret is set correctly
-2. Check the token has write access to `conallob/homebrew-tap`
+1. Verify the `PUBLISHER_APP_ID` variable and `PUBLISHER_APP_PRIVATE_KEY` secret are set correctly
+2. Check the `conallob-app-publisher` app is installed on `conallob/homebrew-tap` with write access to Contents
 3. Look for errors in the GoReleaser logs related to brew publishing
 
 ### Container images not published
