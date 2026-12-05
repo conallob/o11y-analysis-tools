@@ -372,7 +372,7 @@ The tools build for:
 
 GitHub Actions tests on:
 - **OS**: ubuntu-latest, macos-latest, windows-latest
-- **Go versions**: 1.26, 1.27
+- **Go versions**: 1.27
 
 **Windows-specific considerations:**
 - Coverage file path must use `./` prefix: `./coverage.txt`
@@ -558,7 +558,7 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 
 1. **Check Go version mismatch:**
    ```bash
-   go version  # Should match CI matrix (1.26 or 1.27)
+   go version  # Should match CI matrix (1.27)
    ```
 
 2. **Check OS-specific issues:**
