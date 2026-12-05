@@ -36,6 +36,17 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Short-lived installation token for pushing the Homebrew formula to
+      # conallob/homebrew-tap (replaces the expired HOMEBREW_TAP_GITHUB_TOKEN PAT).
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PUBLISHER_APP_ID }}
+          private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: homebrew-tap
+
       # Per https://goreleaser.com/ci/actions/#workflow
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7
@@ -45,5 +56,5 @@ jobs:
             args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GPG_KEY_FILE: ${{ secrets.GPG_KEY_FILE }}
