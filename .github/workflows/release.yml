@@ -40,7 +40,7 @@ jobs:
       # conallob/homebrew-tap (replaces the expired HOMEBREW_TAP_GITHUB_TOKEN PAT).
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.PUBLISHER_APP_ID }}
           private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
